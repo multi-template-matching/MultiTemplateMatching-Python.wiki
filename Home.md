@@ -4,8 +4,17 @@ Below is a description of some key function of the package.
 
 The package MTM contains mostly 2 important functions:  
 
-## matchTemplates  
-`matchTemplates(listTemplates, image, method=cv2.TM_CCOEFF_NORMED, N_object=float("inf"), score_threshold=0.5, maxOverlap=0.25, searchBox=None)`  
+## matchTemplates
+
+```python
+matchTemplates(listTemplates,  
+               image,  
+               method=cv2.TM_CCOEFF_NORMED,  
+               N_object=float("inf"),   
+               score_threshold=0.5,   
+               maxOverlap=0.25,   
+               searchBox=None)
+```
 
 This function searches each template in the image, and return the best N_object location which offer the best scores and which do not overlap above the `maxOverlap` threshold.  
 
@@ -45,7 +54,15 @@ The function `findMatches` performs the same detection without the Non-Maxima Su
 The 2nd important function is `drawBoxesOnRGB` to display the detections as rectangular bounding boxes on the initial image.  
 To be able to visualise the detection as colored bounding boxes, the function return a RGB copy of the image if a grayscale image is provided.  
 It is also possible to draw the detection bounding boxes on the grayscale image using drawBoxesOnGray (for instance to generate a mask of the detections).      
-`drawBoxesOnRGB(image, hits, boxThickness=2, boxColor=(255, 255, 00), showLabel=True, labelColor=(255, 255, 0), labelScale=0.5 )`
+```python
+drawBoxesOnRGB(image, 
+               hits, 
+               boxThickness=2, 
+               boxColor=(255, 255, 00), 
+               showLabel=True,  
+               labelColor=(255, 255, 0), 
+               labelScale=0.5 )
+```
 
 This function returns a copy of the image with predicted template locations as bounding boxes overlaid on the image
 The name of the template can also be displayed on top of the bounding boxes with showLabel=True.
