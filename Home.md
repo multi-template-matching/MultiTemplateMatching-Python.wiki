@@ -26,14 +26,16 @@ __Parameters__
 - _image_  : Grayscale or RGB numpy array  
            image in which to perform the search, it should be the same bitDepth and number of channels than the templates
 
-- _method_ : int   
-            one of OpenCV template matching method (0 to 5), default 5=0-mean cross-correlation
+- _method_ : int, default 5 = 0-mean cross-correlation  
+            one of OpenCV template matching method (1 to 5)     
+            the method 0/`TM_SQDIFF` is not supported. I advise to use one of the normalised score (1,3 or 5), as it's easier to define a threshold (bound to [0;1])
 
-- _N_object_: int  
-            expected number of objects in the image
+- _N_object_: int,  default to infinity  
+            expected number of objects in the image. If you don't know, then leave it to infinity and use the score and overlap threshold to filter the hits
 
-- score_threshold: float in range [0,1]  
-            if N>1, returns local minima/maxima respectively below/above the score_threshold
+- score_threshold: float (in range [0,1] if you use one of the normalised score)  
+            used if N_object>1, to keep local minima/maxima respectively below/above the score_threshold.  
+            if N_object=1, then the score threshold is ignored, the highest maxima/lowest minima is returned depending on the score_method.    
 
 - _maxOverlap_: float in range [0,1]  
             This is the maximal value for the ratio of the Intersection Over Union (IoU) area between a pair of bounding boxes.
@@ -44,12 +46,12 @@ __Parameters__
     
 __Returns__
 - Pandas DataFrame with 1 row per hit and column "TemplateName"(string), "BBox":(X, Y, Width, Height), "Score":float             
-            - if N=1, return the best match independently of the score_threshold  
-            - if N<inf, returns up to N best matches that passed the score_threshold  
-            - if N=inf, returns all matches that passed the score_threshold  
+            - if N=1, return the best match independently of the score_threshold for version >= 1.6, below version 1.6 it is like for N<inf 
+            - if N<inf, returns up to N best matches that passed the score_threshold and maxOverlap
+            - if N=inf, returns all matches that passed the score_threshold and maxOverlap
 
 
-The function `findMatches` performs the same detection without the Non-Maxima Supression.  
+The function `findMatches` performs the same detection without the Non-Maxima Suppression.  
 
 ## drawBoxesOnRGB
 The 2nd important function is `drawBoxesOnRGB` to display the detections as rectangular bounding boxes on the initial image.  
