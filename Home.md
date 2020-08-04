@@ -20,7 +20,8 @@ This function searches each template in the image, and return the best N_object 
 
 __Parameters__
 - _listTemplates_:   
-            list of tuples (LabelString, Grayscale or RGB numpy array) templates to search in each image, associated to a label 
+            list of tuples (LabelString, Grayscale/RGB numpy array) templates to search in each image, associated to a label  
+            example for 2 templates to search: `[("template1", array1), ("template2", array2)]`
 
 - _image_  : Grayscale or RGB numpy array  
            image in which to perform the search, it should be the same bitDepth and number of channels than the templates
